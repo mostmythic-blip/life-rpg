@@ -2,452 +2,398 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Life RPG</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Arise - Life Tracker</title>
     <style>
         :root {
-            --bg-main: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --health: #10b981;
-            --mind: #3b82f6;
-            --social: #a855f7;
-            --routine: #f97316;
-            --xp-color: #eab308;
+            --bg-black: #090a0f;
+            --bg-card: #14161f;
+            --bg-card-hover: #1c1f2b;
+            --text-primary: #ffffff;
+            --text-secondary: #7e8494;
+            
+            /* Arise-inspired neon styling colors */
+            --color-fitness: #30d158;  /* Neon Green */
+            --color-mind: #0a84ff;     /* Electric Blue */
+            --color-routine: #bf5af2;  /* Vibrant Violet */
+            --color-diet: #ff9f0a;     /* Bright Amber */
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            padding: 16px;
-            padding-bottom: 40px;
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            padding: 24px 16px;
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
-        .header {
-            background: var(--bg-card);
-            padding: 20px;
-            border-radius: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            border: 1px solid #334155;
-        }
-
-        .profile-section {
+        /* Top Header Area */
+        .app-header {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            margin-bottom: 12px;
+            margin-bottom: 24px;
         }
 
-        .avatar {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(135deg, var(--mind), var(--social));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-        }
-
-        .level-badge {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--xp-color);
-        }
-
-        .progress-container {
-            background: #334155;
-            height: 12px;
-            border-radius: 6px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #eab308, #f59e0b);
-            width: 0%;
-            transition: width 0.4s ease;
-        }
-
-        .xp-text {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: right;
-            margin-top: 4px;
-        }
-
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .category-card {
-            background: var(--bg-card);
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-        }
-
-        .cat-title {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .cat-level {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .cat-progress {
-            height: 6px;
-            background: #334155;
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
-        .cat-bar {
-            height: 100%;
-            width: 0%;
-            transition: width 0.4s ease;
-        }
-
-        .section-title {
-            font-size: 18px;
+        .welcome-text h1 {
+            font-size: 26px;
             font-weight: 700;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            letter-spacing: -0.5px;
         }
 
-        .task-input-form {
-            background: var(--bg-card);
-            padding: 16px;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        input, select, button {
-            background: #334155;
-            border: 1px solid #475569;
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
+        .welcome-text p {
             font-size: 14px;
-            outline: none;
+            color: var(--text-secondary);
+            margin-top: 2px;
         }
 
-        input:focus, select:focus {
-            border-color: var(--mind);
-        }
-
-        button.add-btn {
-            background: var(--mind);
-            border: none;
+        .streak-pill {
+            background: rgba(255, 159, 10, 0.15);
+            color: var(--color-diet);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
             font-weight: 600;
-            cursor: pointer;
-        }
-
-        button.add-btn:active {
-            transform: scale(0.98);
-        }
-
-        .task-list {
             display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .task-item {
-            background: var(--bg-card);
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            animation: fadeIn 0.3s ease;
+            gap: 4px;
         }
 
-        .task-info {
+        /* Ring Progress Card Component */
+        .ring-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .ring-stats {
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
 
-        .task-name {
-            font-weight: 500;
+        .ring-stats .completion-rate {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .ring-stats .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Pure CSS SVG Progress Ring */
+        .svg-ring {
+            transform: rotate(-90deg);
+        }
+
+        .svg-ring-bg {
+            fill: none;
+            stroke: #222533;
+            stroke-width: 8;
+        }
+
+        .svg-ring-progress {
+            fill: none;
+            stroke: url(#ringGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.35s ease;
+        }
+
+        /* Category Selector Rows */
+        .section-header {
             font-size: 15px;
-        }
-
-        .task-meta {
-            font-size: 11px;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .tag {
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
-        .xp-tag {
-            color: var(--xp-color);
+        /* Custom Task Creator Form Drawer */
+        .create-form {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .create-form input, .create-form select {
+            background: #1c1f2b;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .create-form button {
+            background: var(--text-primary);
+            color: var(--bg-black);
+            font-weight: 700;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        /* Minimal Daily Timelines */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .habit-item {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .habit-item.completed {
+            opacity: 0.5;
+            transform: scale(0.98);
+        }
+
+        .habit-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .habit-title {
+            font-size: 16px;
             font-weight: 600;
         }
 
-        .complete-btn {
-            background: #334155;
-            border: 1px solid #475569;
-            width: 32px;
-            height: 32px;
+        .habit-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        /* High-End Check Circle Controls */
+        .checkbox-trigger {
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
+            border: 2px solid #3a3f55;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: transparent;
-            font-weight: bold;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: transparent;
         }
 
-        .complete-btn:active {
-            background: var(--health);
+        .checkbox-trigger::after {
+            content: '✓';
             color: white;
+            font-size: 14px;
+            font-weight: 700;
+            display: none;
         }
 
-        .level-up-toast {
-            position: fixed;
-            top: 20%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.5);
-            background: linear-gradient(135deg, #eab308, #f97316);
-            padding: 20px 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(234, 179, 8, 0.4);
-            text-align: center;
-            z-index: 100;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .level-up-toast.show {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .habit-item.completed .checkbox-trigger::after {
+            display: block;
         }
     </style>
 </head>
 <body>
 
-    <div class="level-up-toast" id="levelUpToast">
-        <h1 style="font-size: 28px; font-weight: 900; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">LEVEL UP!</h1>
-        <p id="toastDetail" style="color: white; font-weight: 600; margin-top: 4px;"></p>
-    </div>
+    <!-- APP NAVIGATION HEADER -->
+    <header class="app-header">
+        <div class="welcome-text">
+            <h1>Today's Focus</h1>
+            <p id="currentDateDisplay">Loading schedule...</p>
+        </div>
+        <div class="streak-pill">
+            🔥 <span id="streakCount">0</span> Days
+        </div>
+    </header>
 
-    <div class="header">
-        <div class="profile-section">
-            <div class="avatar">⚔️</div>
-            <div>
-                <div style="font-size: 14px; color: var(--text-muted);">Character Status</div>
-                <div class="level-badge">Level <span id="playerLevel">1</span> Hero</div>
-            </div>
+    <!-- ARISE CENTRAL METRIC RING CARD -->
+    <div class="ring-card">
+        <div class="ring-stats">
+            <span class="completion-rate" id="percentageLabel">0%</span>
+            <span class="subtitle" id="ratioLabel">0 of 0 habits locked in</span>
         </div>
-        <div class="progress-container">
-            <div class="progress-bar" id="playerBar"></div>
-        </div>
-        <div class="xp-text"><span id="playerXp">0</span> / <span id="playerNextXp">100</span> XP</div>
-    </div>
-
-    <div class="categories-grid">
-        <div class="category-card" style="border-top: 3px solid var(--health);">
-            <div class="cat-title" style="color: var(--health);">Health</div>
-            <div class="cat-level">Lvl <span id="lvl-health">1</span></div>
-            <div class="cat-progress"><div class="cat-bar" id="bar-health" style="background: var(--health);"></div></div>
-        </div>
-        <div class="category-card" style="border-top: 3px solid var(--mind);">
-            <div class="cat-title" style="color: var(--mind);">Mind</div>
-            <div class="cat-level">Lvl <span id="lvl-mind">1</span></div>
-            <div class="cat-progress"><div class="cat-bar" id="bar-mind" style="background: var(--mind);"></div></div>
-        </div>
-        <div class="category-card" style="border-top: 3px solid var(--social);">
-            <div class="cat-title" style="color: var(--social);">Social</div>
-            <div class="cat-level">Lvl <span id="lvl-social">1</span></div>
-            <div class="cat-progress"><div class="cat-bar" id="bar-social" style="background: var(--social);"></div></div>
-        </div>
-        <div class="category-card" style="border-top: 3px solid var(--routine);">
-            <div class="cat-title" style="color: var(--routine);">Routine</div>
-            <div class="cat-level">Lvl <span id="lvl-routine">1</span></div>
-            <div class="cat-progress"><div class="cat-bar" id="bar-routine" style="background: var(--routine);"></div></div>
+        <div>
+            <svg class="svg-ring" width="80" height="80">
+                <defs>
+                    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0a84ff" />
+                        <stop offset="100%" stop-color="#bf5af2" />
+                    </linearGradient>
+                </defs>
+                <circle class="svg-ring-bg" cx="40" cy="40" r="34" />
+                <circle class="svg-ring-progress" id="visualProgressCircle" cx="40" cy="40" r="34" />
+            </svg>
         </div>
     </div>
 
-    <div class="section-title">Quest Log</div>
-
-    <div class="task-input-form">
-        <input type="text" id="taskName" placeholder="Enter new quest/habit..." required>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <select id="taskCategory">
-                <option value="health">Health</option>
-                <option value="mind">Mind</option>
-                <option value="social">Social</option>
-                <option value="routine">Routine</option>
-            </select>
-            <select id="taskXp">
-                <option value="10">10 XP (Easy)</option>
-                <option value="20" selected>20 XP (Medium)</option>
-                <option value="40">40 XP (Hard)</option>
-            </select>
-        </div>
-        <button class="add-btn" onclick="addTask()">Forge Quest</button>
+    <!-- NEW INSTANT CREATOR DRAWER -->
+    <div class="section-header">Forge New Anchor</div>
+    <div class="create-form">
+        <input type="text" id="habitTitleInput" placeholder="Name your objective (e.g., Hydrate, Read)...">
+        <select id="habitCategoryInput">
+            <option value="fitness">Health & Fitness</option>
+            <option value="mind">Mind & Execution</option>
+            <option value="routine">Routine & Structure</option>
+            <option value="diet">Diet & Performance</option>
+        </select>
+        <button onclick="createNewHabit()">Add to Today's Path</button>
     </div>
 
-    <div class="task-list" id="taskList"></div>
+    <!-- TARGET DAILY LOGS -->
+    <div class="section-header">Your Timeline</div>
+    <main class="timeline-list" id="timelineContainer"></main>
 
     <script>
-        // Game State Management
-        let state = JSON.parse(localStorage.getItem('lifeRpgState')) || {
-            player: { level: 1, xp: 0, nextXp: 100 },
-            categories: {
-                health: { level: 1, xp: 0, nextXp: 100, color: 'var(--health)' },
-                mind: { level: 1, xp: 0, nextXp: 100, color: 'var(--mind)' },
-                social: { level: 1, xp: 0, nextXp: 100, color: 'var(--social)' },
-                routine: { level: 1, xp: 0, nextXp: 100, color: 'var(--routine)' }
-            },
-            tasks: [
-                { id: 1, name: "Morning stretch / workout", category: "health", xp: 20 },
-                { id: 2, name: "Read for 20 minutes", category: "mind", xp: 20 },
-                { id: 3, name: "Call a friend or family member", category: "social", xp: 20 },
-                { id: 4, name: "Clear out email inbox", category: "routine", xp: 10 }
+        // Internal State Engine mirroring local premium setups
+        let state = JSON.parse(localStorage.getItem('ariseCloneState')) || {
+            streak: 0,
+            lastCompletedDate: null,
+            habits: [
+                { id: 1, name: "Cardio or weights routine", category: "fitness", done: false },
+                { id: 2, name: "Deep work session (No devices)", category: "mind", done: false },
+                { id: 3, name: "Hydrate target allocation", category: "diet", done: false }
             ]
         };
 
-        function saveState() {
-            localStorage.setItem('lifeRpgState', JSON.stringify(state));
-            updateUI();
+        const colorMap = {
+            fitness: 'var(--color-fitness)',
+            mind: 'var(--color-mind)',
+            routine: 'var(--color-routine)',
+            diet: 'var(--color-diet)'
+        };
+
+        function setDate() {
+            const options = { weekday: 'long', month: 'short', day: 'numeric' };
+            document.getElementById('currentDateDisplay').innerText = new Date().toLocaleDateString('en-US', options);
         }
 
-        function triggerLevelUp(message) {
-            const toast = document.getElementById('levelUpToast');
-            document.getElementById('toastDetail').innerText = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
-        }
-
-        function completeTask(id, category, xpReward) {
-            // Update Category XP
-            let cat = state.categories[category];
-            cat.xp += xpReward;
-            if (cat.xp >= cat.nextXp) {
-                cat.xp -= cat.nextXp;
-                cat.level += 1;
-                cat.nextXp = Math.round(cat.nextXp * 1.2);
-                triggerLevelUp(`${category.charAt(0).toUpperCase() + category.slice(1)} hit Level ${cat.level}!`);
-            }
-
-            // Update Player Overall XP
-            state.player.xp += xpReward;
-            if (state.player.xp >= state.player.nextXp) {
-                state.player.xp -= state.player.nextXp;
-                state.player.level += 1;
-                state.player.nextXp = Math.round(state.player.nextXp * 1.25);
-                triggerLevelUp(`You reached Overall Level ${state.player.level}!`);
-            }
-
-            // Remove or cycle task (Keeping it simple: remove for now)
-            state.tasks = state.tasks.filter(t => t.id !== id);
-            saveState();
-        }
-
-        function addTask() {
-            const nameInput = document.getElementById('taskName');
-            const catInput = document.getElementById('taskCategory');
-            const xpInput = document.getElementById('taskXp');
-
-            if (!nameInput.value.trim()) return;
-
-            const newTask = {
-                id: Date.now(),
-                name: nameInput.value.trim(),
-                category: catInput.value,
-                xp: parseInt(xpInput.value)
-            };
-
-            state.tasks.push(newTask);
-            nameInput.value = '';
-            saveState();
-        }
-
-        function updateUI() {
-            // Player stats
-            document.getElementById('playerLevel').innerText = state.player.level;
-            document.getElementById('playerXp').innerText = state.player.xp;
-            document.getElementById('playerNextXp').innerText = state.player.nextXp;
-            document.getElementById('playerBar').style.width = `${(state.player.xp / state.player.nextXp) * 100}%`;
-
-            // Categories
-            for (let key in state.categories) {
-                let cat = state.categories[key];
-                document.getElementById(`lvl-${key}`).innerText = cat.level;
-                document.getElementById(`bar-${key}`).style.width = `${(cat.xp / cat.nextXp) * 100}%`;
-            }
-
-            // Task log
-            const listEl = document.getElementById('taskList');
-            listEl.innerHTML = '';
+        function createNewHabit() {
+            const input = document.getElementById('habitTitleInput');
+            const category = document.getElementById('habitCategoryInput').value;
             
-            if (state.tasks.length === 0) {
-                listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:20px;">All quests completed! Build more above.</div>`;
+            if(!input.value.trim()) return;
+
+            state.habits.push({
+                id: Date.now(),
+                name: input.value.trim(),
+                category: category,
+                done: false
+            });
+
+            input.value = '';
+            saveAndRender();
+        }
+
+        function toggleHabit(id) {
+            const habit = state.habits.find(h => h.id === id);
+            if(habit) {
+                habit.done = !habit.done;
+                checkStreakProgression();
+                saveAndRender();
+            }
+        }
+
+        function checkStreakProgression() {
+            const total = state.habits.length;
+            const completed = state.habits.filter(h => h.done).length;
+            const todayStr = new Date().toDateString();
+
+            if (total > 0 && completed === total) {
+                if(state.lastCompletedDate !== todayStr) {
+                    state.streak += 1;
+                    state.lastCompletedDate = todayStr;
+                }
+            } else if (state.lastCompletedDate === todayStr) {
+                // If they uncheck something after completing the day
+                state.streak = Math.max(0, state.streak - 1);
+                state.lastCompletedDate = null;
+            }
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('ariseCloneState', JSON.stringify(state));
+            render();
+        }
+
+        function render() {
+            // Render basic values
+            document.getElementById('streakCount').innerText = state.streak;
+            
+            const total = state.habits.length;
+            const completed = state.habits.filter(h => h.done).length;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('percentageLabel').innerText = `${percentage}%`;
+            document.getElementById('ratioLabel').innerText = `${completed} of ${total} objectives locked in`;
+
+            // SVG Radial Calculations
+            const circle = document.getElementById('visualProgressCircle');
+            const radius = circle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            // Render Timeline List Elements
+            const container = document.getElementById('timelineContainer');
+            container.innerHTML = '';
+
+            if(state.habits.length === 0) {
+                container.innerHTML = `<div style="text-align: center; color: var(--text-secondary); padding: 40px 10px;">Your path is clear. Add objectives above.</div>`;
                 return;
             }
 
-            state.tasks.forEach(task => {
-                const item = document.createElement('div');
-                item.className = 'task-item';
-                item.innerHTML = `
-                    <div class="task-info">
-                        <div class="task-name">${task.name}</div>
-                        <div class="task-meta">
-                            <span class="tag" style="background: rgba(${task.category === 'health' ? '16,185,129' : task.category === 'mind' ? '59,130,246' : task.category === 'social' ? '168,85,247' : '249,115,22'}, 0.2); color: var(--${task.category});">${task.category}</span>
-                            <span class="xp-tag">+${task.xp} XP</span>
-                        </div>
+            state.habits.forEach(habit => {
+                const element = document.createElement('div');
+                element.className = `habit-item ${habit.done ? 'completed' : ''}`;
+                element.style.borderLeftColor = colorMap[habit.category];
+
+                element.innerHTML = `
+                    <div class="habit-details">
+                        <span class="habit-title">${habit.name}</span>
+                        <span class="habit-tag" style="color: ${colorMap[habit.category]}">${habit.category}</span>
                     </div>
-                    <button class="complete-btn" onclick="completeTask(${task.id}, '${task.category}', ${task.xp})">✓</button>
+                    <button class="checkbox-trigger" style="${habit.done ? `background:${colorMap[habit.category]}; border-color:${colorMap[habit.category]};` : ''}" onclick="toggleHabit(${habit.id})"></button>
                 `;
-                listEl.appendChild(item);
+                container.appendChild(element);
             });
         }
 
-        // Initialize App
-        updateUI();
+        // Bootstrapping operations
+        setDate();
+        render();
     </script>
 </body>
 </html>
